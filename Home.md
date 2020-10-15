@@ -1,1 +1,1 @@
-Welcome to the pyRDF2Vec wiki!
+Welcome to the `pyRDF2Vec` wiki!
