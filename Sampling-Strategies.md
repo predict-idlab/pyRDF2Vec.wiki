@@ -4,15 +4,15 @@ Currently, only the [sampling strategies of Cochez et al.](http://www.heikopaulh
 
 Available sampling strategies:
 
-Inverse Object Frequency
-Inverse Object Frequency Weight
-Inverse PageRank Split Weight
-Inverse PageRank Weight
-Inverse Predicate Frequency Weight
-Inverse Predicate-Object Frequency Weight
-Object Frequency Weight
-PageRank Split Weight
-Predicate Frequency Weight
+* Inverse Object Frequency
+* Inverse Object Frequency Weight
+* Inverse PageRank Split Weight
+* Inverse PageRank Weight
+* Inverse Predicate Frequency Weight
+* Inverse Predicate-Object Frequency Weight
+* Object Frequency Weight
+* PageRank Split Weight
+* Predicate Frequency Weight
 Predicate-Object Frequency Weight
 Split Weight PageRank Weight
 Uniform Weight
