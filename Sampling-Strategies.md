@@ -13,6 +13,6 @@ Available sampling strategies:
 * Object Frequency Weight
 * PageRank Split Weight
 * Predicate Frequency Weight
-Predicate-Object Frequency Weight
-Split Weight PageRank Weight
-Uniform Weight
+* Predicate-Object Frequency Weight
+* Split Weight PageRank Weight
+* Uniform Weight
