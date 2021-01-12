@@ -184,7 +184,7 @@ Below, we provide some time results generated using the setup described above. W
 
 We also compare the influence of using the Multiprocessing module.
 
-Our benchmark dataset is defined by a set of DBPedia [cities](http://data.dws.informatik.uni-mannheim.de/rmlod/LOD_ML_Datasets/data/datasets/CitiesQualityOfLiving/). We created an 200x1 embedding with 200 random paths for each of the 212 listed cities in this benchmark dataset.
+Our benchmark dataset is defined by a set of DBPedia [cities](http://data.dws.informatik.uni-mannheim.de/rmlod/LOD_ML_Datasets/data/datasets/CitiesQualityOfLiving/). We created an 200x1 embedding with 200 random paths for each of the 212 listed cities in this benchmark dataset and report the average number of instances that we can process per second.
 
 
 | Depth/test | PC (single) | PC (4 cores) | On Server (single) | On Server (4 cores) |
