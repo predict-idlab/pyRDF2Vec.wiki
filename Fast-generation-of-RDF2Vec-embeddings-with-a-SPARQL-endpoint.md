@@ -172,4 +172,5 @@ walkers = [MultiProcessingRandomWalker(1, 200, UniformSampler())]
 * You will get the fastest results when using the MultiProcessingRandomWalker on the same machine as the Stardog service. This reduces the latencies introduced to send all the SPARQL responses over the network.
 * You can play with the number of processors, but the general rule is that you use 1 less than the number of processors on you machine. Python's multiprocessing library can be used for this: `import multiprocessing.cpu_count; print(multiprocessing.cpu_count()-1)`
 * Newer Python versions require that you run multi-processed code inside the main function. So if needed, encapsulate your code in `if __name__ == '__main__':`
+* MultiProcessingRandomWalker with the public DBPedia endpoint = bad idea.. You will make more requests per second than this public endpoint can handle properly (they fixed the numer of parallel executions). More concrete, you will be blocked. So use your own endpoint!
 
