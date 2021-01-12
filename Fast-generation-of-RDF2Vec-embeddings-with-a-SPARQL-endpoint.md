@@ -135,6 +135,7 @@ from tqdm import tqdm
 import rdflib
 
 class MultiProcessingRandomWalker(RandomWalker):
+
     def _proc(self, t):
         kg, instance = t
         walks = self.extract_random_walks(kg, instance)
@@ -146,7 +147,7 @@ class MultiProcessingRandomWalker(RandomWalker):
                 else:
                     digest = md5(str(hop).encode()).digest()[:8]
                     canonical_walk.append(str(digest))
-            return tuple(canonical_walk)
+            return {instance:tuple(canonical_walk)}
 
     #overwrite this method
     def _extract(self, kg: KG, instances: List[rdflib.URIRef]) -> Set[Tuple[Any, ...]]:
@@ -155,8 +156,10 @@ class MultiProcessingRandomWalker(RandomWalker):
         with Pool(4) as pool:
             res = list(tqdm(pool.imap_unordered(self._proc, seq),
                             total=len(seq)))
-        for r in res:
-            canonical_walks.add(r)
+        #fix order
+        res = {k:v for element in res for k,v in element.items()}
+        for r in instances:
+            canonical_walks.add(res[r])
 
         return canonical_walks
 ```
