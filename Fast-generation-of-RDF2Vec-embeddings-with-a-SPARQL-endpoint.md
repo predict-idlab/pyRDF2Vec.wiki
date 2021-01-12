@@ -4,6 +4,7 @@ On this page, we provide a guideline to:
 1) setup a DBPedia endpoint using a Stardog RDF store
 2) create a custom random walker which uses Python's multiprocessing library
 3) Tip and Tricks
+4) Benchmark results
 
 
 ## DBPedia SPARQL endpoint
@@ -171,9 +172,26 @@ you can use this MultiProcessingRandomWalker by simple providing it in the walke
 walkers = [MultiProcessingRandomWalker(1, 200, UniformSampler())]
 ```
 
-### Tip and Tricks
+## Tip and Tricks
 * You will get the fastest results when using the MultiProcessingRandomWalker on the same machine as the Stardog service. This reduces the latencies introduced to send all the SPARQL responses over the network.
 * You can play with the number of processors, but the general rule is that you use 1 less than the number of processors on you machine. Python's multiprocessing library can be used for this: `import multiprocessing.cpu_count; print(multiprocessing.cpu_count()-1)`
 * Newer Python versions require that you run multi-processed code inside the main function. So if needed, encapsulate your code in `if __name__ == '__main__':`
 * MultiProcessingRandomWalker with the public DBPedia endpoint = bad idea.. You will make more requests per second than this public endpoint can handle properly (they fixed the numer of parallel executions). More concrete, you will be blocked. So use your own endpoint!
+
+
+## Benchmark results
+Below, we provide some time results generated using the setup described above. We compare running our code from both the Stardog server and a laptop. The difference between these two results is that the code ran on the laptop will have delays because the SPARQL requests are sent over the network.
+
+We also compare the influence of using the Multiprocessing module.
+
+Our benchmark dataset is defined by a set of DBPedia cities (http://data.dws.informatik.uni-mannheim.de/rmlod/LOD_ML_Datasets/data/datasets/CitiesQualityOfLiving/). We created an 200x1 embedding with 200 random paths for each of the 212 listed cities in this benchmark dataset.
+
+
+| Depth/test | PC (single) | PC (4 cores) | On Server (single) | On Server (4 cores) |
+|------------|-------------|--------------|--------------------|---------------------|
+| 1          | 0.78it/s    | 2.58it/s     | 2.09it/s           | 8.14it/s            |
+| 2          | 0.04it/s    | 0.22it/s     | 0.78it/s           | 2.85it/s            |
+| 3          |             | 0.14it/s     | 0.57it/s           | 2.05it/s            |
+| 4          |             | 0.12it/s     | 0.52it/s           | 1.91it/s            |
+
 
