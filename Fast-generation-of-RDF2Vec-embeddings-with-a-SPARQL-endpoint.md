@@ -42,6 +42,10 @@ Other settings can be listed in this properties as file as well.
 Now, you can start the Stardog database by executing the following command:
 `./stardog-7.4.5/bin/stardog-admin server start --disable-security --no-cors`
 
+The first time you start Stardog, it will ask to install a license.
+Just answer the questions asked in the terminal.
+Academic users can have Stardog 1 year for free, other people for 60 days.
+
 keep in mind that your Stardog version number can be different.
 By default, we both disable the servers security and cors as we are not planning to make our database public.
 We refer to the Stardog documentation sites for more information (https://www.stardog.com/docs)
