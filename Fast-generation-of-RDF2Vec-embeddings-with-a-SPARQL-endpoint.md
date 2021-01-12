@@ -53,7 +53,7 @@ We refer to the Stardog documentation sites for more information (https://www.st
 ### Load DBPedia
 The following script can be used to download all the relevant triples for the October 2015 english version of DBPedia (the 2015 version is the one used in the original RDF2Vec paper).
 
-```
+```bash
 mkdir -p data
 cd data
 
@@ -76,7 +76,7 @@ Multiple ttl.bz2 and nt.bz2 files will be downloaded in a newly created data fol
 Stardog can directly load these bz2 files, so you don't have to decompress them.
 
 To load them into Stardog, you can use the following commands:
-```
+```bash
 ./stardog-7.4.5/bin/stardog-admin db create -n dbpedia $(find . -name \*.bz2 -print -type f | xargs)
 ./stardog-7.4.5/bin/stardog data add dbpedia data/dbpedia_2015-10.owl
 ```
@@ -87,7 +87,7 @@ Grab a coffee, this took ± 2 hours for our setup (32gb ram).
 ### Sparql endpoint
 
 After all triples are loaded, it is better to tear down the Stardog server using:
-```
+```bash
 ./stardog-7.4.5/bin/stardog-admin server stop
 ```
 and change the stardog.properties memory.mode to:
@@ -100,7 +100,7 @@ Now you can start the Stardog service again using `./stardog-7.4.5/bin/stardog-a
 
 ## Simple test
 To use this Stardog service as a remote KG in our pyrdf2vec library, you can use some code like described below:
-```
+```python
 from pyrdf2vec.graphs import KG
 from pyrdf2vec.samplers import UniformSampler
 from pyrdf2vec.walkers import RandomWalker
@@ -127,7 +127,7 @@ Therefore, the RandomWalker code can be extended with both a `tqdm` progress bar
 
 The code to create such a RandomWalker is defined below:
 
-```
+```python
 from multiprocessing import Pool
 from hashlib import md5
 from typing import List,Set, Tuple, Any
@@ -164,7 +164,7 @@ class MultiProcessingRandomWalker(RandomWalker):
 By default, we use here 4 processors in a multiprocessing pool. The code executed by each processor is defined in the _proc function and is 100% equal to the original inner loop of the original RandomWalker in the random.py file.
 
 you can use this MultiProcessingRandomWalker by simple providing it in the walkers argument list:
-```
+```python
 walkers = [MultiProcessingRandomWalker(1, 200, UniformSampler())]
 ```
 
