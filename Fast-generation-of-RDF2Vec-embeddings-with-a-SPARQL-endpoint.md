@@ -192,6 +192,6 @@ Our benchmark dataset is defined by a set of DBPedia [cities](http://data.dws.in
 | 1          | 0.78it/s    | 2.58it/s     | 2.09it/s           | 8.14it/s            |
 | 2          | 0.04it/s    | 0.22it/s     | 0.78it/s           | 2.85it/s            |
 | 3          | 0.03it/s    | 0.14it/s     | 0.57it/s           | 2.05it/s            |
-| 4          |             | 0.12it/s     | 0.52it/s           | 1.91it/s            |
+| 4          | 0.02it/s    | 0.12it/s     | 0.52it/s           | 1.91it/s            |
 
 
